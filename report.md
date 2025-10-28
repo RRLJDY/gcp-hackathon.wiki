@@ -136,9 +136,12 @@ IoT Devices → Vision(VLM) Agent → Context Queue/Router → Domain Agents(Pet
   - 물류/리테일: 택배 도착, 고객 동선 분석 기반 제안
 - **결과 이미지**
   - 저장 경로: `generated_images/` 디렉터리
-  - 보고서/슬라이드에 첨부 이미지로 활용(샘플 썸네일 삽입 권장)
+  - 보고서/슬라이드에 첨부 이미지로 활용
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/bf5b3c0b-4cfd-418c-acef-49129c97d04a" />
+<img width="1024" height="1024" alt="image (1)" src="https://github.com/user-attachments/assets/4aca1d7c-035a-49b2-819d-44cd21248c41" />
 
 ---
+
 
 ### 8) 운영 및 보안 고려사항
 - **인증/권한**: GCP 서비스 계정 최소 권한, 비밀 정보는 Secret Manager 관리
