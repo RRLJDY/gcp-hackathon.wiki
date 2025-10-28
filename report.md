@@ -32,6 +32,8 @@ TripleA는 멀티 에이전트와 커스텀 “툴”을 결합해, 영상 이�
 
 #### 4.1 전체 아키텍처 개요
 IoT Devices → Vision(VLM) Agent → Context Queue/Router → Domain Agents(Pet/Parcel/Security) → Image Generation Tool → Notification Service → User
+<img width="1534" height="912" alt="image" src="https://github.com/user-attachments/assets/42eea856-fb41-43a0-b49e-2c1b24d123b7" />
+
 
 현재 구현은 해커톤 속도 최적화를 위해 순차 오케스트레이션으로 축약해 실행 가능한 E2E 파이프라인을 제공하며, 향후 큐/라우팅/다중 도메인 확장을 전제합니다.
 
@@ -160,6 +162,7 @@ IoT Devices → Vision(VLM) Agent → Context Queue/Router → Domain Agents(Pet
 - Notification 채널: Firebase/Slack/Webhook 통합, 템플릿/AB 테스트
 - Observability: Cloud Logging/Trace + 대시보드, 품질/비용 지표 추적
 - 멀티 도메인: Parcel/Security/Automation 에이전트 추가 및 라우팅 정책
+<img width="1356" height="916" alt="image" src="https://github.com/user-attachments/assets/1645b25b-e811-4575-9441-03c63f630f4f" />
 
 ---
 
