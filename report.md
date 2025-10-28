@@ -44,74 +44,10 @@ IoT Devices → Vision(VLM) Agent → Context Queue/Router → Domain Agents(Pet
 - **Orchestrator**: `SequentialAgent`로 세 모듈을 순차 실행하여 의존관계 보장
 
 코드 매핑(요지): `agents/agent.py`에서 `VideoProcessorAgent → PetAgent → SummaryAgent` 순서로 구성하며, `SummaryAgent.tools=[generate_image]`로 툴을 바인딩.
-
-#### 4.3 인프라 아키텍처(GCP)
-- **Vertex AI**: Gemini 2.5 계열 모델(텍스트/이미지) 호출, 프로젝트/리전 관리(`us-central1`)
-- **GCS/파일시스템**: 생성 이미지 PNG 저장(데모는 로컬 디렉토리 `generated_images/`)
-- **향후 확장 요소**:
-  - Pub/Sub 기반 비동기 이벤트 처리(스케일 아웃)
-  - Cloud Run/Functions로 에이전트/툴 서비스화
-  - Firebase/FCM 또는 Webhook으로 알림 채널 연결
-  - Cloud Logging/Trace/Monitoring으로 관측성 강화
-
 ---
 
 ### 5) 모듈 상세: 입력/출력, 사용 기술
-
-#### 5.1 Vision Agent (영상 인식/서술)
-- **역할**: IoT 카메라 영상을 분석해 맥락 있는 5-라인 리포트 생성(장소·조도·주체·행동 서사 포함)
-- **사용 기술(설계)**: Gemini/멀티모달 VLM, Prompt 설계(5-라인 구조)
-- **입력(Input)**: 비디오 클립(현 구현은 텍스트 기반 설명을 입력으로 대체)
-- **출력(Output) 예시(JSON 스니펫)**:
-  ```json
-  {
-    "event_id": "evt-12345",
-    "device_id": "cam-livingroom-01",
-    "timestamp": "2025-10-27T11:30:00Z",
-    "analysis_output": {
-      "tags": ["dog", "pacing", "whining", "anxious"],
-      "caption": "A golden retriever is anxiously pacing by the front door and whining."
-    },
-    "report_5_lines": [
-      "저조도 저녁, 현관 카메라로 촬영된 장면.",
-      "골든 리트리버가 문 앞을 서성이며 낮게 짖음.",
-      "약 2분 동안 반복 동작, 불안한 표정.",
-      "분리불안 또는 외부 자극에 대한 반응으로 추정.",
-      "안전성 영향: 긴급 아님, 보호자 확인 권장."
-    ]
-  }
-  ```
-
-#### 5.2 Pet Agent (반려동물 특화 추론)
-- **역할**: Vision 결과와 사용자 컨텍스트를 행동학적으로 해석하여, 정형 권고 JSON과 이미지 프롬프트를 생성
-- **사용 기술**: Gemini LLM, 도메인 프롬프트 엔지니어링(지브리 스타일 가드레일 포함)
-- **입력(Input)**: Vision Agent 산출물(JSON), 사용자/반려동물 프로필(선택)
-- **출력(Output) – 단일 JSON(스키마 보장)**:
-  ```json
-  {
-    "recommendation": {
-      "title": "맥스가 당신을 기다려요 🐾",
-      "message": "현관 앞에서 2시간 넘게 서성입니다. 분리불안 징후가 의심됩니다.",
-      "suggestion": "실시간 카메라 확인 또는 양방향 오디오로 안심시켜 주세요.",
-      "priority": "medium",
-      "action": "health_check",
-      "urgency": "high"
-    },
-    "image_context": "따뜻하고 감성적인 지브리 스튜디오 스타일로, 창밖을 내다보며 주인을 기다리는 약간 슬픈 표정의 골든 리트리버. 부드러운 조명, 목재 현관문, 포근한 분위기."
-  }
-  ```
-
-#### 5.3 Summary Agent + Tool (이미지 생성/알림 페이로드)
-- **역할**: Pet Agent의 `image_context`를 사용해 실제 PNG 이미지를 생성하고, 알림에 결합 가능한 페이로드를 구성
-- **사용 기술**: Vertex AI Gemini 2.5 Image, Google GenAI SDK, `google-adk` 에이전트 프레임워크
-- **입력(Input)**: Pet Agent JSON(`image_context` 및 요약 텍스트)
-- **출력(Output)**: 생성 이미지 파일 경로, 상태/오류 메시지, 알림용 텍스트
-- **핵심 포인트 – 커스텀 툴 `generate_image(prompt)` 구현(강조)**:
-  - 프롬프트를 Vertex AI에 전달 → 멀티모달 응답에서 이미지 바이트 추출 → `generated_images/`에 `PNG` 저장
-  - 성공 시 `{ status: "success", image_path: "..." }` 반환, 실패 시 `{ status: "failed", error: "..." }`
-  - 에이전트와 분리된 독립 실행형이므로 테스트/교체/캐싱에 유리
-
----
+실제 예제
 
 ### 6) 기술 스택 및 구현 요약
 - **모델**: Gemini 2.5 (텍스트/이미지)
@@ -128,6 +64,7 @@ IoT Devices → Vision(VLM) Agent → Context Queue/Router → Domain Agents(Pet
 ### 7) 성과
 - **무엇을 만들었는가**
   - IoT 영상 맥락 이해 → 도메인 권고(JSON) → 실제 PNG 생성까지 이어지는 **E2E 파이프라인** 구현
+  - 사용자가 소유한 context를 반영한 추론 실행
   - **독립 실행형 이미지 생성 툴 구축**: 에이전트가 직접 호출해 운영 가능한 시각 결과물 산출
   - 반려동물 시나리오(분리불안, 배고픔 등)에 대한 **상황 설명 + 행동 제안** 자동화
 - **어디에 활용 가능한가**
