@@ -44,6 +44,8 @@ IoT Devices → Vision(VLM) Agent → Context Queue/Router → Domain Agents(Pet
 - **Orchestrator**: `SequentialAgent`로 세 모듈을 순차 실행하여 의존관계 보장
 
 코드 매핑(요지): `agents/agent.py`에서 `VideoProcessorAgent → PetAgent → SummaryAgent` 순서로 구성하며, `SummaryAgent.tools=[generate_image]`로 툴을 바인딩.
+<img width="1486" height="920" alt="image" src="https://github.com/user-attachments/assets/04359a29-6432-498a-95f8-f704066a94aa" />
+
 ---
 
 ### 5) 모듈 상세: 입력/출력, 사용 기술
