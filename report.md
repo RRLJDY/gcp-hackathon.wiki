@@ -1,8 +1,8 @@
-## TripleA: Ambiguous AI Agent – 최종 기술 보고서 (MD)
+## TripleA: Ambient AI Agent – 최종 기술 보고서 (MD)
 
 ### 1) 팀 소개
-- **팀명**: TripleA (Ambiguous AI Agent)
-- **미션**: 일상의 모호한(ambiguous) 상황을 AI 에이전트와 툴을 통해 명확하고 가치 있는 액션으로 전환
+- **팀명**: TripleA (Ambient AI Agent)
+- **미션**: 사용자 액션 없이도 나와 집을 이해하고 알아서 똑똑하게 가치있는 액션을 제안하는 Agent
 - **역량**: 클라우드 아키텍처, AI/멀티모달 모델링, 에이전트 오케스트레이션, UX
 - **핵심 가치**: 실사용자의 의사결정 부담을 줄이고, “상황 이해→행동 제안→감성적 표현(이미지)”까지 연결하는 완결형 경험 제공
 
